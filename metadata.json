@@ -1,0 +1,6 @@
+{
+  "name": "VOYANTA AI",
+  "description": "AI-powered travel discovery, interactive mapping, and personalized trip-planning platform backed by verified geographic, weather, and Wikimedia sources.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

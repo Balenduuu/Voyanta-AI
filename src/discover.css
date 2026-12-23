@@ -1,0 +1,498 @@
+button,
+a,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+button:focus-visible,
+a:focus-visible,
+form:focus-within input:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+.brandButton,
+.link,
+.heroTag,
+.city span,
+.sectionTitle,
+.voyHero form,
+.round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.brandButton {
+  background: #006e68;
+  color: white;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.brandButton:hover {
+  background: #005953;
+}
+.voyHero {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #163455;
+  background-size: cover;
+  background-position: center 86%;
+  padding: clamp(28px, 3.4vw, 58px);
+  color: white;
+}
+.voyHero h2 {
+  font-size: clamp(36px, 4.2vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  margin: 12px 0;
+}
+.voyHero form {
+  background: white;
+  padding: 6px;
+  border-radius: 16px;
+  width: min(100%, 530px);
+  gap: 12px;
+}
+.heroTag {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  font-size: 13px;
+  background: #11193677;
+  backdrop-filter: blur(12px);
+  padding: 8px 14px;
+  border: 1px solid #ffffff60;
+  border-radius: 30px;
+}
+.sectionTitle {
+  display: flex;
+  gap: 10px;
+  margin: 32px 0 17px;
+}
+.sectionTitle h2,
+.panel h3 {
+  margin-right: auto;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-size: clamp(19px, 1.6vw, 26px);
+}
+.link {
+  color: #006e68;
+  font-weight: 650;
+  font-size: 14px;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.round {
+  border: 1px solid #dde0ea;
+  border-radius: 50%;
+  width: 33px;
+  height: 33px;
+}
+.round svg {
+  width: 17px;
+}
+.round:hover {
+  background: #e4f4f0;
+}
+.cityGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.city {
+  height: clamp(210px, 18vw, 286px);
+  border-radius: 18px;
+  position: relative;
+  background: #23405b;
+  overflow: hidden;
+  color: white;
+}
+.city button:first-child,
+.city img,
+.city button div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.city img {
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.city:hover img {
+  transform: scale(1.06);
+}
+.city button div {
+  background: linear-gradient(transparent 38%, #07101dcc);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: end;
+  padding: 19px;
+}
+.city button + button {
+  background: white;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: #1e2845;
+  padding: 9px;
+  border-radius: 50%;
+}
+.city strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+.city span {
+  font-size: 14px;
+  gap: 4px;
+  margin-top: 3px;
+}
+.panel {
+  padding: 20px;
+  border: 1px solid #e4e7ed;
+  border-radius: 18px;
+}
+.panel h3 {
+  font-size: 17px;
+}
+.panel .sectionTitle {
+  margin-top: 0;
+}
+@media (max-width: 800px) {
+  .cityGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .city button div {
+    padding: 13px;
+  }
+  .city {
+    height: 200px;
+  }
+  .round {
+    display: none;
+  }
+  .brandButton {
+    padding: 10px 13px;
+  }
+  .voyHero {
+    padding: 25px 18px;
+  }
+  .heroTag {
+    bottom: 14px;
+    right: 14px;
+  }
+  .sectionTitle {
+    margin-top: 23px;
+  }
+  .city strong {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.voyanta-shell {
+  background: #f6f8fc;
+  color: #13203d;
+}
+.voyanta-shell header {
+  box-shadow: 0 2px 10px #14235604;
+}
+.voyanta-shell nav [aria-current='page'] {
+  box-shadow: inset 3px 0 #5748ed;
+  background: linear-gradient(100deg, #e7e5ff, #f3f2ff);
+}
+.voyanta-shell main :is(.panel, article:not(.city), section.rounded-2xl, div.rounded-2xl.border.bg-white) {
+  background: white;
+  box-shadow: 0 4px 16px #17244806;
+  border-color: #e4e8f1;
+}
+.voyanta-shell main h1,
+.voyanta-shell main h2 {
+  letter-spacing: -0.035em;
+}
+.voyanta-shell main h1 {
+  font-weight: 800;
+}
+.voyanta-shell main :is(input, select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+}
+.voyanta-shell main :is(h1, h2, h3, p, td) {
+  overflow-wrap: anywhere;
+}
+.voyanta-shell main [role='alert'] {
+  color: #982937;
+  border: 1px solid #f3c8ce;
+  background: #fff3f5;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.voyanta-shell main :is(.brandButton, button.bg-blue-700) {
+  box-shadow: 0 4px 10px #0059531a;
+}
+.voyHero,
+.city {
+  box-shadow: 0 8px 22px -12px #0b204862;
+}
+.quick-travel {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.quick-travel button {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e1e6f2;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 13px;
+  border-radius: 15px;
+  transition: 0.2s;
+}
+.quick-travel svg {
+  color: #006e68;
+}
+.quick-travel button:hover {
+  background: #e4f4f0;
+  border-color: #99ccc2;
+}
+.directory-heading {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(112deg, #0b2535, #125454);
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 38px);
+  overflow: hidden;
+  color: white;
+}
+.directory-heading:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(circle at 92% 115%, transparent 0 30px, #ffffff16 31px 32px);
+  mask-image: linear-gradient(90deg, transparent 10%, black);
+}
+.directory-heading h1 {
+  color: white;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.18;
+}
+.directory-heading p {
+  color: #d5ede8;
+  max-width: 54ch;
+  line-height: 1.55;
+}
+.eyebrow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #e4f8f4;
+}
+.directory-heading form input,
+.directory-heading button {
+  min-height: 42px;
+}
+.directory-heading form svg {
+  top: 13px;
+}
+.directory-heading button[type='submit'] {
+  background: #00766f;
+}
+.directory-heading button[type='submit']:hover {
+  background: #005953;
+}
+.directory-tool :is(input, select) {
+  border: 1px solid #dce2ee;
+  background: white;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.venue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 277px), 1fr));
+  gap: 20px;
+}
+.venue-grid .venue {
+  max-width: 480px;
+}
+.venue {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e0e6f0;
+  border-radius: 20px;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
+}
+.voyanta-shell main article.venue:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 32px -14px #1e365437;
+}
+.venue-placeholder {
+  background-size: cover;
+  isolation: isolate;
+}
+.venue-placeholder:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(ellipse at 95% 12%, transparent 0 16px, #49469712 17px 18px);
+  transform: rotate(-14deg) scale(1.6);
+}
+.venue-placeholder p:last-child {
+  color: #43516b;
+}
+.loading-surface {
+  background: linear-gradient(110deg, #fff 28%, #edf0fb 46%, white 64%) 0 0 / 230% 100%;
+  animation: travel-load 1.5s linear infinite;
+}
+@keyframes travel-load {
+  to {
+    background-position: -230% 0;
+  }
+}
+@media (max-width: 640px) {
+  .quick-travel {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .quick-travel button {
+    flex-direction: column;
+    padding: 10px 0;
+    gap: 6px;
+    font-size: clamp(9px, 2.6vw, 12px);
+    white-space: nowrap;
+  }
+  .directory-tool strong {
+    flex-basis: 100%;
+  }
+  .directory-tool :is(input, select) {
+    width: calc(50% - 6px);
+    font-size: 12px;
+  }
+  .voyanta-shell main .p-6 {
+    padding: 17px;
+  }
+  .voyanta-shell main .p-10 {
+    padding: 20px;
+  }
+  .voyanta-shell main .grid > * {
+    min-width: 0;
+  }
+  .voyanta-shell main .flex-wrap > button {
+    max-width: 100%;
+  }
+  .voyHero h2 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+}
+
+.nearby-sections {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.nearby-sections nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nearby-sections nav button {
+  padding: 10px 16px;
+  border: 1px solid #cbdedc;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #115e59;
+  background: white;
+}
+.nearby-sections nav button:hover {
+  background: #e3f5f2;
+  border-color: #5faaa2;
+}
+.nearby-sections h2 {
+  scroll-margin-block-start: 110px;
+}
+.nearby-sections .discovery-title {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:where(main, [role='dialog']) :is(h1, h2, h3, p, button, dd, td) {
+  overflow-wrap: anywhere;
+}
+:where(main, [role='dialog']) :is(h1, h2) {
+  text-wrap: balance;
+}
+:where(main, [role='dialog']) :is(input, textarea, select):focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+.auth-sheet form button[type='submit'] {
+  background: #006e68;
+  min-height: 46px;
+}
+.auth-sheet form button[type='submit']:hover {
+  background: #005953;
+}
+@media (max-width: 640px) {
+  body :is(main, .auth-sheet, [role='dialog']) :is(input, textarea, select) {
+    font-size: 16px;
+    max-width: 100%;
+  }
+  .auth-sheet {
+    padding: 20px;
+    overscroll-behavior: contain;
+  }
+  .nearby-sections nav button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "hyotei-breakfast": {
+    "src": "/travel/collection/hyotei-breakfast.jpg",
+    "credit": "Kykk wiki",
+    "title": "Asagayu Hyotei.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Asagayu_Hyotei.jpg"
+  },
+  "hyotei-kaiseki": {
+    "src": "/travel/collection/hyotei-kaiseki.jpg",
+    "credit": "Kykk wiki",
+    "title": "Hyotei Kaiseki.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Hyotei_Kaiseki.jpg"
+  },
+  "hyotei-egg": {
+    "src": "/travel/collection/hyotei-egg.jpg",
+    "credit": "Kykk wiki",
+    "title": "Hyotei Tamago.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Hyotei_Tamago.jpg"
+  },
+  "funatsuru": {
+    "src": "/travel/collection/funatsuru.jpg",
+    "credit": "HAGAT hOMSZE",
+    "title": "JP 日本 Japan 京都 Kyoto 松原橋 Matsubara Bridge n sign Funatsuru resort June 2026 N13P 01.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E6%9D%BE%E5%8E%9F%E6%A9%8B_Matsubara_Bridge_n_sign_Funatsuru_resort_June_2026_N13P_01.jpg"
+  },
+  "coastal-resort": {
+    "src": "/travel/collection/coastal-resort.jpg",
+    "credit": "Sankar 1995",
+    "title": "Kerala Resort.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kerala_Resort.jpg"
+  },
+  "tea-museum": {
+    "src": "/travel/collection/tea-museum.jpg",
+    "credit": "Jean-Pierre Dalbéra",
+    "title": "Le musée du thé (Munnar, Inde) (13694391855).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_mus%C3%A9e_du_th%C3%A9_(Munnar,_Inde)_(13694391855).jpg"
+  },
+  "pookode-woods": {
+    "src": "/travel/collection/pookode-woods.jpg",
+    "credit": "Irshadpp",
+    "title": "Pookode Lake, Wayanad.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pookode_Lake,_Wayanad.JPG"
+  },
+  "garden-view": {
+    "src": "/travel/collection/garden-view.jpg",
+    "credit": "Arun Muralidhar",
+    "title": "Rainforest views - monsoon as seen from bedroom window - panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rainforest_views_-_monsoon_as_seen_from_bedroom_window_-_panoramio.jpg"
+  },
+  "tea-process": {
+    "src": "/travel/collection/tea-process.jpg",
+    "credit": "Harvinder Chandigarh",
+    "title": "Stepwise processing of tea in Tea Museum , Munnar 11.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stepwise_processing_of_tea_in_Tea_Museum_,_Munnar_11.jpg"
+  },
+  "table": {
+    "src": "/travel/collection/table.jpg",
+    "credit": "Shixart1985",
+    "title": "Table set for dinner in a restaurant.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Table_set_for_dinner_in_a_restaurant.jpg"
+  },
+  "courtyard": {
+    "src": "/travel/collection/courtyard.jpg",
+    "credit": "Lamacchiacosta",
+    "title": "Ubud - OdiOde homestay.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ubud_-_OdiOde_homestay.jpg"
+  },
+  "pookode": {
+    "src": "/travel/collection/pookode.jpg",
+    "credit": "Ingo Mehling",
+    "title": "Wayanad - Pookode Lake - 1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wayanad_-_Pookode_Lake_-_1.jpg"
+  },
+  "hill-palace": {
+    "src": "/travel/collection/hill-palace.jpg",
+    "credit": "NobinJose6",
+    "title": "The Hill Palace Museum.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Hill_Palace_Museum.jpg"
+  },
+  "hill-museum": {
+    "src": "/travel/collection/hill-museum.jpg",
+    "credit": "Rangan Datta Wiki",
+    "title": "Main Building of Hill Palace Museum 3.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Main_Building_of_Hill_Palace_Museum_3.jpg"
+  },
+  "periyar": {
+    "src": "/travel/collection/periyar.jpg",
+    "credit": "Sibyperiyar",
+    "title": "Thekkady, Periyar Lake.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thekkady,_Periyar_Lake.JPG"
+  },
+  "periyar-shore": {
+    "src": "/travel/collection/periyar-shore.jpg",
+    "credit": "Adhyaru19",
+    "title": "Periyar Tiger Reserve, Periyar Lake, Kerala.JPG",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Periyar_Tiger_Reserve,_Periyar_Lake,_Kerala.JPG"
+  },
+  "garden-table": {
+    "src": "/travel/collection/garden-table.jpg",
+    "credit": "Laura Blankenship",
+    "title": "\"A\" Lodi Garden restaurant, New Delhi India 2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22A%22_Lodi_Garden_restaurant,_New_Delhi_India_2012.jpg"
+  },
+  "guest-house": {
+    "src": "/travel/collection/guest-house.jpg",
+    "credit": "Prof tpms",
+    "title": "A Guest House at Payyambalam Beach.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Guest_House_at_Payyambalam_Beach.jpg"
+  },
+  "mountain-stay": {
+    "src": "/travel/collection/mountain-stay.jpg",
+    "credit": "TarakaPraveen Ede",
+    "title": "Ayur County Guest House Munnar.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayur_County_Guest_House_Munnar.jpg"
+  },
+  "twin": {
+    "src": "/travel/collection/twin.jpg",
+    "credit": "Kurt Kaiser",
+    "title": "Bed in hotel room 3.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_3.jpg"
+  },
+  "cafe": {
+    "src": "/travel/collection/cafe.jpg",
+    "credit": "SRTG",
+    "title": "Cafe Int.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cafe_Int.jpg"
+  },
+  "coffee": {
+    "src": "/travel/collection/coffee.jpg",
+    "credit": "Kavig624",
+    "title": "Cafe Interior with Coffee.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Cafe_Interior_with_Coffee.jpg"
+  },
+  "dining": {
+    "src": "/travel/collection/dining.jpg",
+    "credit": "ANKAN",
+    "title": "Dhaba Estd. 1986 Delhi interior.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhaba_Estd._1986_Delhi_interior.jpg"
+  },
+  "farmhouse": {
+    "src": "/travel/collection/farmhouse.jpg",
+    "credit": "Vijayakumarblathur",
+    "title": "Farm house kerala.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Farm_house_kerala.jpg"
+  },
+  "cafe-stage": {
+    "src": "/travel/collection/cafe-stage.jpg",
+    "credit": "Biswarup Ganguly",
+    "title": "Heart Cup Coffee Interior - Gachibowli - Hyderabad 2023-04-29 6343.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Heart_Cup_Coffee_Interior_-_Gachibowli_-_Hyderabad_2023-04-29_6343.jpg"
+  },
+  "bedroom": {
+    "src": "/travel/collection/bedroom.jpg",
+    "credit": "Sridhar Rao",
+    "title": "Hotel beds.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotel_beds.jpg"
+  },
+  "dhaba": {
+    "src": "/travel/collection/dhaba.jpg",
+    "credit": "Barun",
+    "title": "Indiandhaba-interior.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Indiandhaba-interior.jpg"
+  },
+  "restaurant": {
+    "src": "/travel/collection/restaurant.jpg",
+    "credit": "Bodhisattwa",
+    "title": "Inside Glenary's Restaurant, Darjeeling.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_Glenary%27s_Restaurant,_Darjeeling.jpg"
+  },
+  "dining-room": {
+    "src": "/travel/collection/dining-room.jpg",
+    "credit": "stephenrwalli",
+    "title": "Inside Veeraswamy.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_Veeraswamy.jpg"
+  },
+  "coffee-house": {
+    "src": "/travel/collection/coffee-house.jpg",
+    "credit": "Pinakpani",
+    "title": "Inside view of the Indian Coffee House, Kolkata 13.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_view_of_the_Indian_Coffee_House,_Kolkata_13.jpg"
+  },
+  "counter": {
+    "src": "/travel/collection/counter.jpg",
+    "credit": "Contrapunctus-1",
+    "title": "Interior of Agasi, Lajpat Nagar, Delhi (2025-10-04) (3).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Agasi,_Lajpat_Nagar,_Delhi_(2025-10-04)_(3).jpg"
+  },
+  "backwaters": {
+    "src": "/travel/collection/backwaters.jpg",
+    "credit": "P.K.Niyogi",
+    "title": "Kerala Backwaters Resort.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kerala_Backwaters_Resort.jpg"
+  },
+  "kerala-house": {
+    "src": "/travel/collection/kerala-house.jpg",
+    "credit": "Higopika",
+    "title": "KeralaHouse.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:KeralaHouse.jpg"
+  },
+  "old-harbour": {
+    "src": "/travel/collection/old-harbour.jpg",
+    "credit": "Manishontop02",
+    "title": "Old harbour hotel in fort kochi Kerela india.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_harbour_hotel_in_fort_kochi_Kerela_india.jpg"
+  },
+  "plunge-pool": {
+    "src": "/travel/collection/plunge-pool.jpg",
+    "credit": "MainlyTwelve",
+    "title": "Plunge pool (Taj Green Cove) – January 2023 – by MainlyTwelve.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plunge_pool_(Taj_Green_Cove)_%E2%80%93_January_2023_%E2%80%93_by_MainlyTwelve.jpg"
+  },
+  "pool": {
+    "src": "/travel/collection/pool.jpg",
+    "credit": "John Johnston",
+    "title": "Resort calicut kerala.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Resort_calicut_kerala.jpg"
+  },
+  "residency": {
+    "src": "/travel/collection/residency.jpg",
+    "credit": "SerChevalerie",
+    "title": "Vasco Residency.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vasco_Residency.jpg"
+  },
+  "hillside-pool": {
+    "src": "/travel/collection/hillside-pool.jpg",
+    "credit": "Honeybee44",
+    "title": "Wild Elephant resort, Munnar.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wild_Elephant_resort,_Munnar.jpg"
+  },
+  "suite": {
+    "src": "/travel/collection/suite.jpg",
+    "credit": "Albergo Italia SRL",
+    "title": "Hotel Italia Palace Luxury bedroom.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotel_Italia_Palace_Luxury_bedroom.jpg"
+  },
+  "hotel-room": {
+    "src": "/travel/collection/hotel-room.jpg",
+    "credit": "VasoPlevneshi",
+    "title": "Hotel Room.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotel_Room.jpg"
+  },
+  "hotel-india": {
+    "src": "/travel/collection/hotel-india.jpg",
+    "credit": "Sahil Dhiman",
+    "title": "Hotel room in Gurgaon, India.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotel_room_in_Gurgaon,_India.jpg"
+  },
+  "thali": {
+    "src": "/travel/collection/thali.jpg",
+    "credit": "Paridh",
+    "title": "Indian Thali.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_Thali.jpg"
+  },
+  "latte": {
+    "src": "/travel/collection/latte.jpg",
+    "credit": "Mortefot from Flickr",
+    "title": "Latte art.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Latte_art.jpg"
+  },
+  "obanzai": {
+    "src": "/travel/collection/obanzai.jpg",
+    "credit": "Takoradee",
+    "title": "Obanzai yasai.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Obanzai_yasai.JPG"
+  },
+  "traditional-home": {
+    "src": "/travel/collection/traditional-home.jpg",
+    "credit": "Vinayaraj",
+    "title": "Old Kerala traditional home.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Kerala_traditional_home.jpg"
+  },
+  "lake-house": {
+    "src": "/travel/collection/lake-house.jpg",
+    "credit": "Varghesepunnamada",
+    "title": "Traditional Kerala House located in lake side of Punnamada Backwaters.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Traditional_Kerala_House_located_in_lake_side_of_Punnamada_Backwaters.jpg"
+  },
+  "vegetables": {
+    "src": "/travel/collection/vegetables.jpg",
+    "credit": "京都新観光提言懇談会メンバー",
+    "title": "京北産京野菜煮込み.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E5%8C%97%E7%94%A3%E4%BA%AC%E9%87%8E%E8%8F%9C%E7%85%AE%E8%BE%BC%E3%81%BF.jpg"
+  }
+}

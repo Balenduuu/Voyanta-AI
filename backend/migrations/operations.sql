@@ -1,0 +1,13 @@
+CREATE TABLE recent_views(user_id integer references users on delete cascade, place_id integer references places on delete cascade, viewed_at timestamptz not null default now(),primary key(user_id,place_id));
+CREATE INDEX trips_user ON trips(user_id, start_date);
+CREATE INDEX notification_inbox ON notifications(user_id,is_read);
+CREATE INDEX by_category ON places(category,city);
+CREATE INDEX session_messages ON chat_messages(session_id,created_at);
+CREATE INDEX review_place ON reviews(place_id);
+CREATE INDEX day_activity ON itinerary_activities(day_id,sort_order);
+CREATE UNIQUE INDEX trip_days ON itinerary_days(trip_id,day_number);
+ALTER TABLE reviews ADD CHECK (rating between 1 and 5);
+ALTER TABLE places ADD CHECK(latitude between -90 and 90 and longitude between -180 and 180);
+CREATE VIEW hotels AS SELECT * FROM places WHERE category in ('hotel','resort','homestay');
+CREATE VIEW restaurants AS SELECT * FROM places WHERE category in ('restaurant','food','cafe');
+CREATE VIEW permissions AS SELECT id AS role_id,jsonb_array_elements_text(permissions) AS permission FROM roles;

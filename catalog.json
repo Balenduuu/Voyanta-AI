@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Kyoto",
+    "externalId": "wikipedia:37652",
+    "latitude": 35.01161,
+    "longitude": 135.76811,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Kyoto"
+  },
+  {
+    "name": "Paris",
+    "externalId": "wikipedia:22989",
+    "latitude": 48.8567,
+    "longitude": 2.3522,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Paris"
+  },
+  {
+    "name": "Bali",
+    "externalId": "wikipedia:4147",
+    "latitude": -8.335,
+    "longitude": 115.08805556,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bali"
+  },
+  {
+    "name": "Lisbon",
+    "externalId": "wikipedia:18091",
+    "latitude": 38.72527778,
+    "longitude": -9.15,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Lisbon"
+  },
+  {
+    "name": "Jaipur",
+    "externalId": "wikipedia:166537",
+    "latitude": 26.915,
+    "longitude": 75.82,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Jaipur"
+  },
+  {
+    "name": "Zurich",
+    "externalId": "wikipedia:40334603",
+    "latitude": 47.37444444,
+    "longitude": 8.54111111,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Zurich"
+  },
+  {
+    "name": "Kinkaku-ji",
+    "externalId": "wikipedia:246341",
+    "latitude": 35.0395,
+    "longitude": 135.7285,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Kinkaku-ji",
+    "credit": "Nacaru",
+    "license": "CC BY-SA 4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg"
+  },
+  {
+    "name": "Kiyomizu-dera",
+    "externalId": "wikipedia:631068",
+    "latitude": 34.995,
+    "longitude": 135.785,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Kiyomizu-dera",
+    "credit": "Jordy Meow",
+    "license": "CC BY-SA 3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg"
+  },
+  {
+    "name": "Fushimi Inari-taisha",
+    "externalId": "wikipedia:1659910",
+    "latitude": 34.96722222,
+    "longitude": 135.77277778,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Fushimi_Inari-taisha",
+    "credit": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"
+  },
+  {
+    "name": "Nanzen-ji",
+    "externalId": "wikipedia:757428",
+    "latitude": 35.01198333,
+    "longitude": 135.79438889,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Nanzen-ji",
+    "credit": "663highland",
+    "license": "CC BY-SA 4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:251213_Nanzen-ji_Kyoto_Japan01s3.jpg"
+  },
+  {
+    "name": "Gion",
+    "externalId": "wikipedia:1001170",
+    "latitude": 35.003496,
+    "longitude": 135.775051,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Gion",
+    "credit": "663highland",
+    "license": "CC BY 2.5",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:150124_Gion_Kyoto_Japan01s3.jpg"
+  }
+]

@@ -1,0 +1,225 @@
+[
+  {
+    "url": "/",
+    "received": "2026-12-22T11:27:05.689Z",
+    "sources": "en.wikipedia.org=2026-12-22T11:27:04+00:00, nominatim.openstreetmap.org=2026-12-22T11:26:57+00:00, photon.komoot.io=2026-12-22T11:27:00+00:00",
+    "status": 200,
+    "count": 60,
+    "first": "Aiswarya Hotel",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 0,
+        "visible": "DESTINATION SPOTLIGHT   /   WORLDWIDE\nDiscover the world\n\nFind places to stay, local flavours and memorable sights near your destination.\n\nE"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 0,
+        "visible": "DESTINATION SPOTLIGHT   /   INDIA\nDiscover Kerala\n\nKerala, India\n\nPlan with AI\nKerala · Checking weather...\nKerala\n01   /   01\nWesley Olson "
+      }
+    ]
+  },
+  {
+    "url": "/explore?q=Snehatheeram%20Beach",
+    "received": "2026-12-22T11:27:14.878Z",
+    "sources": "api.open-meteo.com=2026-12-22T11:27:14+00:00, commons.wikimedia.org=2026-12-22T11:27:12+00:00, en.wikipedia.org=2026-12-22T11:27:12+00:00, photon.komoot.io=2026-12-22T11:27:11+00:00",
+    "status": 200,
+    "count": 36,
+    "first": "Snehatheeram Beach",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 1,
+        "visible": "Explore\n\nSearch worldwide or explore Kerala. Distances are straight-line estimates from the search center.\n\nSnehatheeram Beach · 29°C (Partl"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 1,
+        "visible": "Explore\n\nSearch worldwide or explore Kerala. Distances are straight-line estimates from the search center.\n\nSnehatheeram Beach · 29°C (Partl"
+      }
+    ]
+  },
+  {
+    "url": "/explore?q=Snehatheeram%20Beach&view=map",
+    "received": "2026-12-22T11:27:23.622Z",
+    "sources": "api.open-meteo.com=2026-12-22T11:27:23+00:00, commons.wikimedia.org=2026-12-22T11:27:21+00:00, en.wikipedia.org=2026-12-22T11:27:21+00:00, photon.komoot.io=2026-12-22T11:27:21+00:00",
+    "status": 200,
+    "count": 36,
+    "first": "Snehatheeram Beach",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": true,
+        "loadedImages": 0,
+        "visible": "Explore\n\nSearch worldwide or explore Kerala. Distances are straight-line estimates from the search center.\n\nSnehatheeram Beach · 29°C (Partl"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": true,
+        "loadedImages": 0,
+        "visible": "Explore\n\nSearch worldwide or explore Kerala. Distances are straight-line estimates from the search center.\n\nSnehatheeram Beach · 29°C (Partl"
+      }
+    ]
+  },
+  {
+    "url": "/destinations?q=Snehatheeram%20Beach",
+    "received": "2026-12-22T11:27:27.925Z",
+    "sources": "photon.komoot.io=2026-12-22T11:27:27+00:00",
+    "status": 200,
+    "count": 1,
+    "first": "Snehatheram Beach",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 0,
+        "visible": "SNEHATHERAM BEACH\nDestinations\n\nRegional guides, seasonal advice and weather for your next trip.\n\nSearch\n1 result\nRecommended\nAlphabetical\nP"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 0,
+        "visible": "SNEHATHERAM BEACH\nDestinations\n\nRegional guides, seasonal advice and weather for your next trip.\n\nSearch\n1 result\nRecommended\nAlphabetical\nP"
+      }
+    ]
+  },
+  {
+    "url": "/accommodation?q=Snehatheeram%20Beach",
+    "received": "2026-12-22T11:27:33.863Z",
+    "sources": "api.open-meteo.com=2026-12-22T11:27:33+00:00, photon.komoot.io=2026-12-22T11:27:32+00:00",
+    "status": 200,
+    "count": 37,
+    "first": "Sitaram Beach Retreat - Ayurvedic Resort",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 0,
+        "visible": "SNEHATHERAM BEACH\nAccommodation\n\nCompare places to stay and check rates directly with each property.\n\nSearch\nAll stays\nHotels\nResorts\nHomest"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 0,
+        "visible": "SNEHATHERAM BEACH\nAccommodation\n\nCompare places to stay and check rates directly with each property.\n\nSearch\nAll stays\nHotels\nResorts\nHomest"
+      }
+    ]
+  },
+  {
+    "url": "/food-dining?q=Snehatheeram%20Beach",
+    "received": "2026-12-22T11:27:38.903Z",
+    "sources": "api.open-meteo.com=2026-12-22T11:27:38+00:00, photon.komoot.io=2026-12-22T11:27:38+00:00",
+    "status": 200,
+    "count": 39,
+    "first": "Nalukettu",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 0,
+        "visible": "SNEHATHERAM BEACH\nFood & Dining\n\nFind local restaurants or discover traditional dishes and their ingredients.\n\nSearch\nRestaurants\nCafes\nTrad"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 0,
+        "visible": "SNEHATHERAM BEACH\nFood & Dining\n\nFind local restaurants or discover traditional dishes and their ingredients.\n\nSearch\nRestaurants\nCafes\nTrad"
+      }
+    ]
+  },
+  {
+    "url": "/food-dining?q=Snehatheeram%20Beach&category=cuisine",
+    "received": "2026-12-22T11:27:43.543Z",
+    "sources": "photon.komoot.io=2026-12-22T11:27:43+00:00",
+    "count": 0,
+    "message": "No verified regional dish information is available. Check the listed restaurants for current menus."
+  },
+  {
+    "url": "/food-dining?q=Snehatheeram%20Beach&category=cuisine",
+    "received": "2026-12-22T11:28:49.415Z",
+    "sources": "commons.wikimedia.org=2026-12-22T11:28:49+00:00, en.wikipedia.org=2026-12-22T11:28:49+00:00, photon.komoot.io=2026-12-22T11:28:46+00:00",
+    "status": 200,
+    "count": 6,
+    "first": "Ada (food)",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 6,
+        "visible": "SNEHATHEERAM BEACH\nFood & Dining\n\nFind local restaurants or discover traditional dishes and their ingredients.\n\nSearch\nRestaurants\nCafes\nTra"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 6,
+        "visible": "SNEHATHEERAM BEACH\nFood & Dining\n\nFind local restaurants or discover traditional dishes and their ingredients.\n\nSearch\nRestaurants\nCafes\nTra"
+      }
+    ]
+  },
+  {
+    "url": "/things-to-do?q=Snehatheeram%20Beach",
+    "received": "2026-12-22T11:28:56.138Z",
+    "sources": "api.open-meteo.com=2026-12-22T11:28:56+00:00, commons.wikimedia.org=2026-12-22T11:28:54+00:00, en.wikipedia.org=2026-12-22T11:28:54+00:00, photon.komoot.io=2026-12-22T11:28:53+00:00",
+    "status": 200,
+    "count": 36,
+    "first": "Snehatheeram Beach",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 1,
+        "visible": "SNEHATHEERAM BEACH\nThings to Do\n\nDiscover landmarks, outdoor adventures and cultural highlights.\n\nSearch\nAll\nSightseeing\nAdventure\nNature\nBe"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 1,
+        "visible": "SNEHATHEERAM BEACH\nThings to Do\n\nDiscover landmarks, outdoor adventures and cultural highlights.\n\nSearch\nAll\nSightseeing\nAdventure\nNature\nBe"
+      }
+    ]
+  },
+  {
+    "url": "/place/74",
+    "received": "2026-12-22T11:29:05.072Z",
+    "sources": "api.open-meteo.com=2026-12-22T11:29:04+00:00, commons.wikimedia.org=2026-12-22T11:28:59+00:00, en.wikipedia.org=2026-12-22T11:29:02+00:00, photon.komoot.io=2026-12-22T11:29:02+00:00",
+    "status": 200,
+    "count": 1,
+    "first": "Snehatheeram Beach",
+    "checks": [
+      {
+        "width": 1440,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 1,
+        "visible": "Back to Explorer\nPhoto · Edukeralam, Navaneeth Krishnan S / Wikimedia Commons\nAttraction\n·\n·\nSources wikipedia\nSnehatheeram Beach\n\nRetrieved"
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "map": false,
+        "loadedImages": 1,
+        "visible": "Back to Explorer\nPhoto · Edukeralam, Navaneeth Krishnan S / Wikimedia Commons\nAttraction\n·\n·\nSources wikipedia\nSnehatheeram Beach\n\nRetrieved"
+      }
+    ]
+  }
+]

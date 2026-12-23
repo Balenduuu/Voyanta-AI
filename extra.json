@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Hotel Okura Kyoto",
+    "externalId": "ja:566259",
+    "latitude": 35.01147222,
+    "longitude": 135.76944444,
+    "sourceUrl": "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E3%83%9B%E3%83%86%E3%83%AB",
+    "website": "https://okura.com/japan/kyoto/kyoto-hotel-okura/"
+  },
+  {
+    "name": "The Westin Miyako Kyoto",
+    "externalId": "ja:1154927",
+    "latitude": 35.00888889,
+    "longitude": 135.78777778,
+    "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A7%E3%82%B9%E3%83%86%E3%82%A3%E3%83%B3%E9%83%BD%E3%83%9B%E3%83%86%E3%83%AB%E4%BA%AC%E9%83%BD",
+    "website": "https://www.marriott.com/en-us/hotels/ukywi-the-westin-miyako-kyoto/overview/",
+    "credit": "J o",
+    "license": "CC BY-SA 3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Westin-Miyako-Kyoto-01.jpg"
+  },
+  {
+    "name": "Porto",
+    "externalId": "en:100715",
+    "latitude": 41.15,
+    "longitude": -8.6108,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Porto"
+  },
+  {
+    "name": "Mount Fuji",
+    "externalId": "en:46496",
+    "latitude": 35.36083333,
+    "longitude": 138.7275,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Mount_Fuji"
+  }
+]

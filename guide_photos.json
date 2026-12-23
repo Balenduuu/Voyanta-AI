@@ -1,0 +1,62 @@
+{
+  "nominatim:node/756382658": {
+    "image_url": "/travel/kasol-guide.jpg",
+    "image_credit": "BenSalo / Wikimedia Commons / CC BY-SA 3.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Kasol_mountain_view.jpg"
+  },
+  "nominatim:relation/536780": {
+    "image_url": "/travel/singapore-guide.jpg",
+    "image_credit": "Ray in Manila / Wikimedia Commons / CC BY 2.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Marina_Bay,_Financial_District_and_Singapore_River_(35622190292).jpg"
+  },
+  "geonames:1282988": {
+    "image_url": "/travel/nepal-guide.jpg",
+    "image_credit": "Photo by Pavel Novak / Wikimedia Commons / CC BY-SA 2.5",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Everest_kalapatthar_crop.jpg"
+  },
+  "nominatim:relation/2580605": {
+    "image_url": "/travel/reykjavik-guide.jpg",
+    "image_credit": "Olga Ernst / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk,_view_from_Hallgr%C3%ADmskirkja_(2).jpg"
+  },
+  "nominatim:node/7389131341": {
+    "image_url": "/travel/ollur-guide.jpg",
+    "image_credit": "Jpullokaran / Wikimedia Commons / CC BY-SA 3.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Ollur1208.JPG"
+  },
+  "nominatim:node/245773022": {
+    "image_url": "/travel/manali-guide.jpg",
+    "image_credit": "Neerajsinghazm / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Manali_City.jpg"
+  },
+  "nominatim:relation/175342": {
+    "image_url": "/travel/greater-london-guide.jpg",
+    "image_credit": "Tristan Surtel / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:City_of_London,_seen_from_Tower_Bridge.jpg"
+  },
+  "nominatim:node/1348192542": {
+    "image_url": "/travel/kozhikode-guide.jpg",
+    "image_credit": "Mr 037 / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Kozhikode_beach_kites.jpg"
+  },
+  "nominatim:relation/7888990": {
+    "image_url": "/travel/mumbai-guide.jpg",
+    "image_credit": "Rutiknatekar / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Mumbai_Bandra-Worli_Sea_Link.jpg"
+  },
+  "nominatim:relation/347950": {
+    "image_url": "/travel/barcelona-guide.jpg",
+    "image_credit": "M McBey / Wikimedia Commons / CC BY 2.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Evening_light_over_Barcelona.jpg"
+  },
+  "nominatim:relation/546245": {
+    "image_url": "/travel/hallstatt-guide.jpg",
+    "image_credit": "C.Stadler/Bwag / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG"
+  },
+  "nominatim:relation/358674": {
+    "image_url": "/travel/osaka-guide.jpg",
+    "image_credit": "663highland / Wikimedia Commons / CC BY 2.5",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg"
+  }
+}

@@ -1,0 +1,1 @@
+"""VOYANTA FastAPI application."""

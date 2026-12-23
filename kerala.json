@@ -1,0 +1,561 @@
+{
+  "destinations": [
+    {
+      "name": "Munnar",
+      "summary": "Tea estates cover the hills around Munnar. Explore the tea museum and the mountain landscapes of Eravikulam National Park.",
+      "external_id": "wikipedia:300627",
+      "image_url": "/travel/kerala/munnar.jpg",
+      "latitude": 10.08916667,
+      "longitude": 77.05972222
+    },
+    {
+      "name": "Alappuzha",
+      "summary": "Canals connect Alappuzha to the backwaters. See the old pier from the beach or explore the waterways by boat.",
+      "external_id": "wikipedia:3793923",
+      "image_url": "/travel/kerala/alappuzha.jpg",
+      "latitude": 9.49,
+      "longitude": 76.33
+    },
+    {
+      "name": "Wayanad",
+      "summary": "This Western Ghats district combines forested hills, Pookode Lake and the rock engravings at Edakkal Caves.",
+      "external_id": "wikipedia:407429",
+      "image_url": "/travel/kerala/wayanad.jpg",
+      "latitude": 11.6264,
+      "longitude": 76.0889
+    },
+    {
+      "name": "Kochi",
+      "summary": "Explore the fishing nets on the Fort Kochi waterfront and the murals at Mattancherry Palace.",
+      "external_id": "wikipedia:56274",
+      "image_url": "/travel/kerala/kochi.jpg",
+      "latitude": 9.93119444,
+      "longitude": 76.26730556
+    },
+    {
+      "name": "Thrissur",
+      "summary": "The city surrounds the temple grounds of Vadakkunnathan and is known for the annual Thrissur Pooram festival.",
+      "external_id": "wikipedia:179902",
+      "image_url": "/travel/kerala/thrissur.jpg",
+      "latitude": 10.52761111,
+      "longitude": 76.21438889
+    },
+    {
+      "name": "Varkala",
+      "summary": "Red cliffs rise above the Arabian Sea at Varkala. Follow the clifftop paths overlooking Papanasam Beach.",
+      "external_id": "wikipedia:837726",
+      "image_url": "/travel/kerala/varkala.jpg",
+      "latitude": 8.7432986,
+      "longitude": 76.6968401
+    },
+    {
+      "name": "Thekkady",
+      "summary": "Thekkady is a gateway to Periyar Tiger Reserve. Check with the reserve for guided forest walks and lake excursions.",
+      "external_id": "wikipedia:1623780",
+      "image_url": "/travel/kerala/thekkady.jpg",
+      "latitude": 9.533,
+      "longitude": 77.2
+    },
+    {
+      "name": "Kumarakom",
+      "summary": "On the eastern shore of Vembanad Lake, Kumarakom is known for backwater cruises and its bird sanctuary.",
+      "external_id": "wikipedia:1329110",
+      "image_url": "/travel/kerala/kumarakom.jpg",
+      "latitude": 9.595,
+      "longitude": 76.43027778
+    },
+    {
+      "name": "Kovalam",
+      "summary": "Explore sandy coves along the Arabian Sea and the lighthouse overlooking Lighthouse Beach.",
+      "external_id": "wikipedia:356396",
+      "image_url": "/travel/kerala/kovalam.jpg",
+      "latitude": 8.4004,
+      "longitude": 76.9787
+    }
+  ],
+  "places": [
+    {
+      "city": "Munnar",
+      "name": "Eravikulam National Park",
+      "category": "experience",
+      "external_id": "wikipedia:3228979",
+      "source_url": "https://en.wikipedia.org/?curid=3228979",
+      "primary_provider": "wikipedia",
+      "image_url": "/travel/kerala/eravikulam-national-park.jpg",
+      "latitude": 10.2,
+      "longitude": 77.083
+    },
+    {
+      "city": "Munnar",
+      "name": "Mattupetty Dam",
+      "category": "attraction",
+      "external_id": "wikipedia:10328973",
+      "source_url": "https://en.wikipedia.org/?curid=10328973",
+      "primary_provider": "wikipedia",
+      "image_url": "/travel/kerala/mattupetty-dam.jpg",
+      "latitude": 10.106,
+      "longitude": 77.124
+    },
+    {
+      "city": "Munnar",
+      "name": "Kundala Dam",
+      "category": "attraction",
+      "external_id": "wikipedia:68180785",
+      "source_url": "https://en.wikipedia.org/?curid=68180785",
+      "primary_provider": "wikipedia",
+      "image_url": "/travel/kerala/kundala-dam.jpg",
+      "latitude": 10.14361111,
+      "longitude": 77.1875
+    },
+    {
+      "city": "Alappuzha",
+      "name": "Alappuzha Beach",
+      "category": "experience",
+      "external_id": "wikipedia:2798060",
+      "source_url": "https://en.wikipedia.org/?curid=2798060",
+      "primary_provider": "wikipedia",
+      "image_url": "/travel/kerala/alappuzha-beach.jpg",
+      "latitude": 9.49299,
+      "longitude": 76.317698
+    },
+    {
+      "city": "Wayanad",
+      "name": "Edakkal caves",
+      "category": "attraction",
+      "external_id": "wikipedia:7444707",
+      "source_url": "https://en.wikipedia.org/?curid=7444707",
+      "primary_provider": "wikipedia",
+      "image_url": "/travel/kerala/edakkal-caves.jpg",
+      "latitude": 11.62466944,
+      "longitude": 76.2358
+    },
+    {
+      "city": "Wayanad",
+      "name": "Pookode Lake",
+      "category": "experience",
+      "external_id": "wikipedia:2104728",
+      "source_url": "https://en.wikipedia.org/?curid=2104728",
+      "primary_provider": "wikipedia",
+      "image_url": null,
+      "latitude": 11.5424566,
+      "longitude": 76.0272233
+    },
+    {
+      "city": "Kochi",
+      "name": "Mattancherry Palace",
+      "category": "attraction",
+      "external_id": "wikipedia:3869134",
+      "source_url": "https://en.wikipedia.org/?curid=3869134",
+      "primary_provider": "wikipedia",
+      "image_url": "/travel/kerala/mattancherry-palace.jpg",
+      "latitude": 9.958,
+      "longitude": 76.259
+    },
+    {
+      "city": "Kochi",
+      "name": "Hill Palace, Kochi",
+      "category": "attraction",
+      "external_id": "wikipedia:14686322",
+      "source_url": "https://en.wikipedia.org/?curid=14686322",
+      "primary_provider": "wikipedia",
+      "image_url": null,
+      "latitude": 9.95263889,
+      "longitude": 76.36416667
+    },
+    {
+      "city": "Thekkady",
+      "name": "Periyar National Park",
+      "category": "experience",
+      "external_id": "wikipedia:3186489",
+      "source_url": "https://en.wikipedia.org/?curid=3186489",
+      "primary_provider": "wikipedia",
+      "image_url": "/travel/kerala/periyar-national-park.jpg",
+      "latitude": 9.5775,
+      "longitude": 77.18
+    },
+    {
+      "name": "KDHP Tea Museum",
+      "city": "Munnar",
+      "category": "attraction",
+      "latitude": 10.0942253,
+      "longitude": 77.0506535,
+      "external_id": "osm:relation/15401924",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/relation/15401924"
+    },
+    {
+      "name": "Vadakkunnathan Temple",
+      "city": "Thrissur",
+      "category": "attraction",
+      "latitude": 10.5243886,
+      "longitude": 76.2144851,
+      "external_id": "osm:way/97252835",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/way/97252835",
+      "image_url": "/travel/kerala/vadakkunnathan-temple.jpg"
+    },
+    {
+      "name": "Varkala Beach",
+      "city": "Varkala",
+      "category": "experience",
+      "latitude": 8.7332572,
+      "longitude": 76.7053144,
+      "external_id": "osm:relation/5641401",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/relation/5641401",
+      "image_url": "/travel/kerala/varkala-beach.jpg"
+    },
+    {
+      "name": "Kovalam Lighthouse",
+      "city": "Kovalam",
+      "category": "attraction",
+      "latitude": 8.3828903,
+      "longitude": 76.9796488,
+      "external_id": "osm:node/309907456",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/309907456",
+      "image_url": "/travel/kerala/kovalam-lighthouse.jpg"
+    },
+    {
+      "name": "Kumarakom Bird Sanctuary",
+      "city": "Kumarakom",
+      "category": "experience",
+      "latitude": 9.6314953,
+      "longitude": 76.4217489,
+      "external_id": "osm:node/3579638493",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/3579638493",
+      "image_url": "/travel/kerala/kumarakom-bird-sanctuary.jpg"
+    },
+    {
+      "name": "Periyar Lake",
+      "city": "Thekkady",
+      "category": "experience",
+      "latitude": 9.5407351,
+      "longitude": 77.1998501,
+      "external_id": "osm:relation/8542670",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/relation/8542670"
+    },
+    {
+      "name": "Old Harbour Hotel",
+      "city": "Kochi",
+      "category": "hotel",
+      "latitude": 9.967342,
+      "longitude": 76.2424837,
+      "external_id": "osm:node/600348738",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/600348738",
+      "website": "https://www.oldharbourhotel.com/"
+    },
+    {
+      "name": "Kochi Marriott Hotel",
+      "city": "Kochi",
+      "category": "hotel",
+      "latitude": 10.0294502,
+      "longitude": 76.3074697,
+      "external_id": "osm:way/842239023",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/way/842239023",
+      "website": "https://www.marriott.com/en-us/hotels/cokmc-kochi-marriott-hotel/overview/"
+    },
+    {
+      "name": "Hotel Westwood Riverside",
+      "city": "Munnar",
+      "category": "hotel",
+      "latitude": 10.074081,
+      "longitude": 77.0643183,
+      "external_id": "osm:node/5144875023",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/5144875023"
+    },
+    {
+      "name": "Hotel SN",
+      "city": "Munnar",
+      "category": "hotel",
+      "latitude": 10.0745742,
+      "longitude": 77.0631488,
+      "external_id": "osm:node/4616253889",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/4616253889"
+    },
+    {
+      "name": "Kumarakom Lake Resort",
+      "city": "Kumarakom",
+      "category": "resort",
+      "latitude": 9.6121034,
+      "longitude": 76.4307618,
+      "external_id": "osm:way/27916387",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/way/27916387",
+      "website": "https://www.kumarakomlakeresort.in/"
+    },
+    {
+      "name": "Munnar Tea Country Resort",
+      "city": "Munnar",
+      "category": "resort",
+      "latitude": 10.0326139,
+      "longitude": 77.0375551,
+      "external_id": "osm:node/6152792678",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/6152792678"
+    },
+    {
+      "name": "Greenwoods Resort",
+      "city": "Thekkady",
+      "category": "resort",
+      "latitude": 9.6082189,
+      "longitude": 77.1669845,
+      "external_id": "osm:node/2119188304",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/2119188304"
+    },
+    {
+      "name": "Elixir Cliff Beach Resort And Spa Varkala",
+      "city": "Varkala",
+      "category": "resort",
+      "latitude": 8.7253791,
+      "longitude": 76.712759,
+      "external_id": "osm:way/1429738337",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/way/1429738337"
+    },
+    {
+      "name": "Bastian Homestay",
+      "city": "Kochi",
+      "category": "homestay",
+      "latitude": 9.9616106,
+      "longitude": 76.2445561,
+      "external_id": "osm:node/1020305875",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/1020305875",
+      "website": "https://www.bastianhomestay.com/"
+    },
+    {
+      "name": "Nirmala Cottage Homestay",
+      "city": "Munnar",
+      "category": "homestay",
+      "latitude": 10.08702,
+      "longitude": 77.0580796,
+      "external_id": "osm:node/4623559489",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/4623559489"
+    },
+    {
+      "name": "Moonlight Homestay",
+      "city": "Munnar",
+      "category": "homestay",
+      "latitude": 10.0875061,
+      "longitude": 77.0586578,
+      "external_id": "osm:node/1172851970",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/1172851970"
+    },
+    {
+      "name": "Alapatt Homestay",
+      "city": "Alappuzha",
+      "category": "homestay",
+      "latitude": 9.5009715,
+      "longitude": 76.3488275,
+      "external_id": "osm:node/5262012398",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/5262012398"
+    },
+    {
+      "name": "Greenwood Homestay Wayanad",
+      "city": "Wayanad",
+      "category": "homestay",
+      "latitude": 11.6148789,
+      "longitude": 76.0752211,
+      "external_id": "osm:node/13406544301",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/13406544301"
+    },
+    {
+      "name": "Rapsy Restaurant",
+      "city": "Munnar",
+      "category": "restaurant",
+      "latitude": 10.0880375,
+      "longitude": 77.0603339,
+      "external_id": "osm:node/1172852406",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/1172852406",
+      "cuisine": "indian"
+    },
+    {
+      "name": "Hotel New Saravana Bhavan",
+      "city": "Munnar",
+      "category": "restaurant",
+      "latitude": 10.0875432,
+      "longitude": 77.0658999,
+      "external_id": "osm:node/11787058884",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/11787058884"
+    },
+    {
+      "name": "Rochas Restaurant Munnar",
+      "city": "Munnar",
+      "category": "restaurant",
+      "latitude": 10.0875015,
+      "longitude": 77.0646819,
+      "external_id": "osm:way/798370036",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/way/798370036"
+    },
+    {
+      "name": "Ginger House Museum Restaurant",
+      "city": "Kochi",
+      "category": "restaurant",
+      "latitude": 9.9567423,
+      "longitude": 76.2609122,
+      "external_id": "osm:node/2627396126",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/2627396126",
+      "cuisine": "indian"
+    },
+    {
+      "name": "Pisharody Restaurant",
+      "city": "Thrissur",
+      "category": "restaurant",
+      "latitude": 10.5212062,
+      "longitude": 76.2126566,
+      "external_id": "osm:way/647189002",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/way/647189002",
+      "cuisine": "regional"
+    },
+    {
+      "name": "Nivedyam pure veg restaurant",
+      "city": "Thrissur",
+      "category": "restaurant",
+      "latitude": 10.5223759,
+      "longitude": 76.2130329,
+      "external_id": "osm:node/7071592796",
+      "primary_provider": "openstreetmap",
+      "source_url": "https://www.openstreetmap.org/node/7071592796",
+      "cuisine": "regional"
+    }
+  ],
+  "photos": {
+    "Munnar": {
+      "credit": "Rainer Halama",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Munnar_Tea_Plantations-IMG_20250321_093255.jpg"
+    },
+    "Alappuzha": {
+      "credit": "Augustus Binu/ facebook",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Alappuzha_Boat_Beauty_W.jpg"
+    },
+    "Wayanad": {
+      "credit": "Karkiabhijeet",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Blue,_Green_%26_White.jpg"
+    },
+    "Kochi": {
+      "credit": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kochi,_Fishing_nets_at_sunset,_Kerala,_India.jpg"
+    },
+    "Thrissur": {
+      "credit": "Rameshng",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kudamatom_at_thrissur_pooram_2013_7618.JPG"
+    },
+    "Varkala": {
+      "credit": "Kondephy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Varkala_beach_from_above.jpg"
+    },
+    "Thekkady": {
+      "credit": "Jigyasu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Thekkady.jpg"
+    },
+    "Kumarakom": {
+      "credit": "Jigyasu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kumarkom.jpg"
+    },
+    "Kovalam": {
+      "credit": "Georgeumartin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kovalam_beach_trivandrum_kerala.jpg"
+    },
+    "Eravikulam National Park": {
+      "credit": "Mike Prince from Bangalore, India",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Eravikulam_National_Park_(49444006652).jpg"
+    },
+    "Mattupetty Dam": {
+      "credit": "DdraconiandevilL",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Mattupetty_Dam.jpg"
+    },
+    "Kundala Dam": {
+      "credit": "Liji Jinaraj from San Francisco, USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Munnar_Kundala_Dam_(4224019133).jpg"
+    },
+    "Alappuzha Beach": {
+      "credit": "Mohanrangaphotography",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Alleppey_beach.jpg"
+    },
+    "Edakkal caves": {
+      "credit": "നിരക്ഷരൻ at Malayalam Wikipedia.",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Edakkal_Cave.jpg"
+    },
+    "Mattancherry Palace": {
+      "credit": "Ranjith Siji",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Mattancherry_Palace_DSC_0899.JPG"
+    },
+    "Periyar National Park": {
+      "credit": "Wouter Hagens",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Periyar_National_Park.JPG"
+    },
+    "Vadakkunnathan Temple": {
+      "credit": "Challiyan at Malayalam Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:%E0%B4%B5%E0%B4%9F%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%82%E0%B4%A8%E0%B4%BE%E0%B4%A5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82-%E0%B4%A4%E0%B5%86%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%87%E0%B4%97%E0%B5%8B%E0%B4%AA%E0%B5%81%E0%B4%B0%E0%B4%82.jpg"
+    },
+    "Varkala Beach": {
+      "credit": "Devender Goyal",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Varkala_Beach,_Varkala,_Kerala.jpg"
+    },
+    "Kovalam Lighthouse": {
+      "credit": "Akhilan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Vizhinjam_Light_House.jpg"
+    },
+    "Kumarakom Bird Sanctuary": {
+      "credit": "P.K.Niyogi (talk)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kerala_Kumarakom_Bird_Sanctuary.jpg"
+    }
+  }
+}
