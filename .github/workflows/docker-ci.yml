@@ -45,8 +45,13 @@ jobs:
       - name: Build backend image
         run: docker compose --env-file .env.docker build backend
 
-      - name: Build frontend image
+            - name: Build frontend image
         run: docker compose --env-file .env.docker build frontend
+
+      - name: Verify backend resources and imports
+        run: |
+          docker compose --env-file .env.docker run --rm --no-deps backend ls -la /app
+          docker compose --env-file .env.docker run --rm --no-deps backend python -c "from backend.main import app; print('Backend import successful')"
 
       - name: Start containers
         run: docker compose --env-file .env.docker up -d
