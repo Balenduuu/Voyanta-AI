@@ -103,7 +103,7 @@ Place responses can include officialUrl, menuItems, stayType and photoSource. On
 
 Use the shared debounced input for suggestions. It queries the local catalogue, GeoNames via Open-Meteo and Photon. Public Nominatim is reserved for submitted lookups. Keep a single local API worker for process-local request pacing. See the [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/).
 
-GET /places/search reports `ok` for matching listings, `unknown` for unresolved locations, `empty` for a resolved location without matches and `unavailable` when failures prevent a conclusive empty result. A successful result may include cached records. The status does not guarantee exhaustive coverage or current availability. Sparse Overpass searches widen from 5 to 15 to 35 km. A provider outage stops radius expansion. State and country searches can include stored regional records.
+GET /places/search reports `ok` for matching listings, `unknown` for unresolved locations, `empty` for a resolved location without matches and `unavailable` when failures prevent a conclusive empty result. Online search uses live provider responses. The status does not guarantee exhaustive coverage or current availability. Relevance considers article links, available page views, heritage, site type, photographs, locality and distance. These are proxies for public interest, not visitor counts. Attraction search starts at 5 km and widens to 12 km when fewer than six distinct major sights qualify. A final pass up to 18 km is limited to selected natural landmarks with a coordinate-bearing Wikipedia article and a lead image reference. Distance, rating and name sorting remain explicit alternatives.
 
 
 ### Planner, preferences and review behavior

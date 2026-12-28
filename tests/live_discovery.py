@@ -23,6 +23,63 @@ def run():
     with engine.connect() as conn:
         for table in ("places", "destinations"):
             assert conn.scalar(text("select count(*) from " + table)) == 0
+    if "--regions" in sys.argv:
+        from collections import Counter
+        from time import monotonic
+
+        with TestClient(app) as client:
+            for query in sys.argv[sys.argv.index("--regions") + 1 :]:
+                start = monotonic()
+                response = client.get(
+                    "/api/places/search", params={"q": query, "limit": 60}
+                )
+                response.raise_for_status()
+                data = response.json()
+                center = data.get("center") or {}
+                rows = data["places"]
+                print(
+                    query,
+                    center.get("level"),
+                    round(monotonic() - start, 1),
+                    [c["name"] for c in center.get("cities", [])],
+                    Counter(r["category"] for r in rows),
+                    [(r["name"], r["city"]) for r in rows[:6]],
+                    "photos",
+                    sum(bool(r.get("imageUrl")) for r in rows),
+                    flush=True,
+                )
+                assert all(r["discoverySource"] == "provider" for r in rows)
+        return
+    if "--landmarks" in sys.argv:
+        with TestClient(app) as client:
+            for query in sys.argv[sys.argv.index("--landmarks") + 1 :]:
+                response = client.get(
+                    "/api/places/search", params={"q": query, "limit": 60}
+                )
+                response.raise_for_status()
+                data = response.json()
+                sights = [
+                    row
+                    for row in data["places"]
+                    if row["category"] in ("attraction", "viewpoint")
+                ]
+                assert all(
+                    row["discoverySource"] == "provider"
+                    and row["sourceUrl"]
+                    and row["description"]
+                    for row in sights
+                )
+                assert len({row["externalId"] for row in sights}) == len(sights)
+                print(
+                    query,
+                    (data.get("center") or {}).get("city"),
+                    len(sights),
+                    "photos",
+                    sum(bool(row["imageUrl"]) for row in sights[:6]),
+                    [(row["name"], row["distanceKm"]) for row in sights[:8]],
+                    flush=True,
+                )
+        return
     if "--nearby" in sys.argv:
         from collections import Counter
 

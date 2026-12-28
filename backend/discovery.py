@@ -12,7 +12,7 @@ from pydantic import Field
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 
-from . import kerala, locations
+from . import kerala, landmarks, locations, regions
 from . import providers as provider
 from .auth import Input, OptionalUser, allow
 from .catalogue import excluded
@@ -241,15 +241,7 @@ def ingest(db, record):
     return pid
 
 
-TOPICS = {
-    "beach": r"\bbeach(es)?\b",
-    "waterfall": r"\b(waterfalls?|falls)\b",
-    "temple": r"\b(temple|mandir|kovil)\b",
-    "nature": r"\b(beach|lake|sanctuary|waterfalls?|falls|park|gardens?|forest|reserve|springs|valley|mountain)\b",
-    "cultural": r"\b(temple|church|mosque|shrine|palace|heritage|museum|cathedral|monastery|gallery)\b",
-    "adventure": r"\b(trek|trekking|trail|adventure|rafting|climbing|zipline|kayaking|hike)\b",
-    "activities": r"\b(boating|theme park|amusement park|water park|aquarium|zoo|workshop|cruise)\b",
-}
+TOPICS = landmarks.TOPICS
 
 
 def live_item(record, pid, km):
@@ -279,7 +271,7 @@ def live_item(record, pid, km):
     return item
 
 
-def ranked_nearby(data, kind, limit):
+def ranked_nearby(data, kind, limit, regional=False):
     """Give documented landmarks and each nearby category space in the first results."""
 
     def rank(p):
@@ -291,6 +283,7 @@ def ranked_nearby(data, kind, limit):
         )
         return (
             p["distanceKm"] != 0,
+            -p.get("_landmarkScore", 0),
             landmark and not documented,
             kind == "all" and p["category"] in ("homestay", "resort"),
             p["distanceKm"] // 5,
@@ -302,6 +295,8 @@ def ranked_nearby(data, kind, limit):
         )
 
     ordered = sorted(data, key=rank)
+    if regional:
+        ordered = regions.spread(ordered)
     if kind != "all" or limit < 18:
         return ordered[:limit]
     sections = [groups["experiences"], groups["stays"]]
@@ -333,8 +328,13 @@ def live_places(db, center, geo, category, sort, limit):
     kind = "experiences" if category in themes or category in TOPICS else category
     wanted = groups.get(kind, (kind,))
     hits = {}
-    target = category if category in provider.TOPIC_TYPES else kind
-    results = list(provider.collect((lat, lon, city, target)))
+    target = category if category in TOPICS else kind
+    regional = center.get("level") in regions.AREAS
+    if regional:
+        center["cities"] = regions.hubs(geo)
+        results = regions.collect(geo, center["cities"], target)
+    else:
+        results = list(provider.collect((lat, lon, city, target)))
     if (
         geo
         and geo.get("feature_type") == "attraction"
@@ -377,13 +377,20 @@ def live_places(db, center, geo, category, sort, limit):
     results.sort(
         key=lambda r: (
             provider.distance(lat, lon, r["latitude"], r["longitude"]) != 0,
+            -landmarks.score(
+                r, provider.distance(lat, lon, r["latitude"], r["longitude"])
+            )
+            if r["category"] in groups["experiences"]
+            else 0,
             not r.get("image_url"),
             not r.get("description"),
         )
     )
     photos = set()
+    entities = set()
+    sights = []
     for raw in results:
-        if kind != "all" and raw["category"] not in wanted:
+        if raw.get("unavailable") or (kind != "all" and raw["category"] not in wanted):
             continue
         if not raw.get("name") or not raw.get("external_id"):
             continue
@@ -396,9 +403,35 @@ def live_places(db, center, geo, category, sort, limit):
         if category == "sightseeing" and raw["category"] == "experience":
             continue
         km = provider.distance(lat, lon, raw["latitude"], raw["longitude"])
-        if km > provider.RADIUS_KM:
+        if not regional and km > (
+            provider.REGIONAL_KM
+            if raw["primary_provider"] == "wikipedia"
+            else provider.RADIUS_KM
+        ):
             continue
         title = locations.norm(raw["name"].split(",")[0])
+        sight = raw["category"] in groups["experiences"]
+        entity = (raw.get("raw_metadata") or {}).get("wikidata")
+        if not isinstance(entity, str) or not re.fullmatch(r"Q[1-9][0-9]*", entity):
+            entity = None
+        if sight:
+            identity = landmarks.identity(raw["name"])
+            if entity and entity in entities:
+                continue
+            if any(
+                provider.distance(raw["latitude"], raw["longitude"], lat2, lon2) <= 0.35
+                and (
+                    identity == other_name
+                    or (
+                        min(len(identity), len(other_name)) >= 9
+                        and SequenceMatcher(None, identity, other_name).ratio() >= 0.92
+                        and re.findall(r"\d+", identity)
+                        == re.findall(r"\d+", other_name)
+                    )
+                )
+                for other_name, lat2, lon2 in sights
+            ):
+                continue
         if any(
             (
                 title == locations.norm(other["name"].split(",")[0])
@@ -442,6 +475,11 @@ def live_places(db, center, geo, category, sort, limit):
         if record.get("image_url"):
             photos.add(record["image_url"])
         item = live_item(record, pid, km)
+        if sight:
+            if entity:
+                entities.add(entity)
+            sights.append((identity, raw["latitude"], raw["longitude"]))
+            item["_landmarkScore"] = landmarks.score(raw, 0 if regional else km, city)
         if not item.get("description"):
             label = (record.get("raw_metadata") or {}).get("placeType") or item[
                 "category"
@@ -484,8 +522,13 @@ def live_places(db, center, geo, category, sort, limit):
         "rating": lambda p: -(p.get("rating") or 0),
     }
     if sort == "relevance":
-        return ranked_nearby(data, kind, limit)
-    data.sort(key=order[sort])
+        data = ranked_nearby(data, kind, limit, regional)
+    else:
+        data.sort(key=order[sort])
+    for row in data:
+        row.pop("_landmarkScore", None)
+        if regional:
+            row["distanceKm"] = None
     return data[:limit]
 
 
@@ -493,13 +536,26 @@ def search(db, q, category="all", lat=None, lon=None, sort="relevance", limit=36
     q = q.strip()
     if not offline and lat is None:
         requested = re.fullmatch(
-            r"(hotels?|resorts?|homestays?|restaurants?|cafes?|beaches|beach|waterfalls?|temples?|attractions?|experiences?)\s+(?:in|near|around)\s+(.+)",
+            r"(?:(?:top|famous|major|popular|best)\s+)?(hotels?|resorts?|homestays?|restaurants?|cafes?|beaches|beach|waterfalls?|temples?|(?:tourist )?attractions?|tourist spots?|historical sites?|landmarks?|viewpoints?|places to visit|things to do|experiences?)\s+(?:in|near|around)\s+(.+)",
             q,
             re.IGNORECASE,
         )
         if requested:
             kind = requested[1].lower()
             if category == "all":
+                if kind in (
+                    "places to visit",
+                    "historical sites",
+                    "historical site",
+                    "tourist spots",
+                    "tourist spot",
+                    "things to do",
+                    "landmarks",
+                    "landmark",
+                    "tourist attractions",
+                    "tourist attraction",
+                ):
+                    kind = "experiences"
                 category = {"beaches": "beach", "experiences": "experiences"}.get(
                     kind, kind.removesuffix("s")
                 )
@@ -513,6 +569,7 @@ def search(db, q, category="all", lat=None, lon=None, sort="relevance", limit=36
             return None, []
         center = {
             "city": geo["name"] if geo else "Current location",
+            "level": regions.level(geo) if geo else "point",
             "country": geo.get("country", "") if geo else "",
             "latitude": lat,
             "longitude": lon,
@@ -773,6 +830,7 @@ def destinations(db: DB, q: str = Query("", max_length=120)):
                     )
                     .values(**media)
                 )
+        row["level"] = regions.level(geo) if not offline else "city"
         return {"destinations": [row]}
 
     data = rows(db, select(cities).order_by(cities.c.name))
@@ -790,7 +848,8 @@ def destinations(db: DB, q: str = Query("", max_length=120)):
 
 @router.get("/featured")
 def featured(db: DB):
-    _, data = search(db, "Kerala", limit=60)
+    with provider.budget(21):
+        _, data = search(db, "Kerala", limit=60)
     return {"places": data, "region": "Kerala"}
 
 
@@ -836,16 +895,39 @@ def find(
     lon: float | None = Query(None, ge=-180, le=180),
     sort: Literal["relevance", "name", "rating", "distance"] = "relevance",
     limit: int = Query(36, ge=1, le=60),
+    overview: bool = False,
 ):
     if (lat is None) != (lon is None):
         raise HTTPException(400, "Supply both coordinates.")
     raw_q = q.strip()
     if lat is None and not raw_q:
         q = "Kerala"
-    with provider_report() as errors:
+    if overview:
+        with provider.budget(9):
+            geo = provider.geocode(q) if not offline and lat is None else None
+            if geo and regions.level(geo) in regions.AREAS:
+                return {
+                    "center": {
+                        "city": geo["name"],
+                        "country": geo.get("country", ""),
+                        "level": regions.level(geo),
+                        "cities": regions.hubs(geo),
+                        "latitude": geo["latitude"],
+                        "longitude": geo["longitude"],
+                    }
+                }
+            return {"center": None}
+    with provider_report() as errors, provider.budget(21):
         center, data = search(db, q, category, lat, lon, sort, limit)
+    regional = bool(center and center.get("level") in regions.AREAS)
     state = (
-        "ok" if data else "unavailable" if errors else "empty" if center else "unknown"
+        "ok"
+        if data or (regional and center.get("cities"))
+        else "unavailable"
+        if errors
+        else "empty"
+        if center
+        else "unknown"
     )
 
     point = (
@@ -866,6 +948,7 @@ def find(
         "correctedFrom": corrected_from,
         "places": data,
         "status": state,
+        "partial": bool(errors and state == "ok"),
         "message": {
             "ok": "",
             "unavailable": "Live travel providers are unavailable. Please retry later.",
@@ -876,7 +959,7 @@ def find(
         if point is not center
         else (center or {}).get("city"),
         "weather": provider.forecast(point["latitude"], point["longitude"])
-        if point
+        if point and not regional
         else None,
         "providersActive": {
             "openstreetmap": not offline,
@@ -1051,7 +1134,7 @@ def details(id: int, db: DB, u: OptionalUser):
             .where(reviews.c.place_id == id)
             .order_by(reviews.c.id.desc()),
         ),
-        "nearby": ranked_nearby(nearby, "all", 60),
+        "nearby": ranked_nearby(nearby, "all", 60) if offline else nearby[:60],
         "weather": provider.forecast(lat, lon),
     }
 

@@ -3,8 +3,9 @@
 import math
 import re
 import unicodedata
-from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from collections import OrderedDict, defaultdict
+from concurrent.futures import ThreadPoolExecutor, wait
+from contextlib import contextmanager
 from contextvars import ContextVar, copy_context
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -16,6 +17,7 @@ from urllib.parse import unquote, urlsplit
 
 import httpx
 
+from . import landmarks
 from .config import google, offline
 
 client = httpx.Client(
@@ -27,6 +29,8 @@ client = httpx.Client(
     },
 )
 host_locks = defaultdict(Lock)
+# Only successful named boundary lookups are shared between preview and listing requests.
+boundaries = OrderedDict()
 cooldowns = {}
 last_call = {}
 pool = ThreadPoolExecutor(max_workers=4)
@@ -64,30 +68,88 @@ def unavailable(host, cached):
     return cached
 
 
+deadline = ContextVar("discovery_deadline", default=None)
+
+
+def remaining(limit):
+    end = deadline.get()
+    return max(0, min(limit, end - monotonic())) if end is not None else limit
+
+
+@contextmanager
+def budget(seconds):
+    token = deadline.set(monotonic() + remaining(seconds))
+    try:
+        yield
+    finally:
+        deadline.reset(token)
+
+
+def batches(jobs, seconds):
+    """Run independent providers under a shared time budget, preserving priority."""
+    with budget(seconds):
+        tasks = [pool.submit(copy_context().run, fn, *args) for fn, args in jobs]
+        done, pending = wait(tasks, timeout=remaining(seconds))
+        for task in pending:
+            task.cancel()
+        for (fn, _), task in zip(jobs, tasks):
+            if task in done:
+                try:
+                    yield task.result()
+                    continue
+                except (
+                    ValueError,
+                    TypeError,
+                    AttributeError,
+                    KeyError,
+                    IndexError,
+                    OSError,
+                    httpx.HTTPError,
+                ):
+                    pass
+            yield unavailable(fn.__name__, [])
+
+
 def request(url, params, ttl=1200, interval=0, **kw):
     if offline:
         return {}
     host = urlsplit(url).hostname
     key = (url, str(params), str(kw.get("json")), str(kw.get("data")))
-    if host in ("en.wikipedia.org", "commons.wikimedia.org"):
+    if host in ("en.wikipedia.org", "en.wikivoyage.org", "commons.wikimedia.org"):
         interval = max(1.1, interval)
     if host == "photon.komoot.io":
         interval = max(1.1, interval)
     # Serialize a provider's calls, including concurrent misses for the same data.
-    with host_locks[host]:
+    lock = host_locks[host]
+    if not lock.acquire(timeout=remaining(8)):
+        return unavailable(host, {})
+    try:
         # Share repeated lookups inside one HTTP request only (planner segments, photos).
         scoped = lookups.get()
         stale = {}
         if scoped is not None and key in scoped:
             return scoped[key]
+        boundary = "addressdetails" in params and "extratags" in params
+        if boundary and key in boundaries:
+            expires, payload, fetched = boundaries[key]
+            if expires > monotonic():
+                if retrievals.get() is not None:
+                    retrievals.get()[host] = fetched
+                return payload
         if cooldowns.get(host, 0) > monotonic():
             return unavailable(host, stale)
-        sleep(max(0, last_call.get(host, 0) + interval - monotonic()))
+        delay = max(0, last_call.get(host, 0) + interval - monotonic())
+        if remaining(120) < delay + 0.15:
+            return unavailable(host, {})
+        sleep(delay)
         last_call[host] = monotonic()
         try:
             method = "POST" if "json" in kw or "data" in kw else "GET"
             for attempt in range(2):
                 try:
+                    if remaining(120) < 0.15:
+                        return unavailable(host, {})
+                    kw["timeout"] = remaining(kw.get("timeout", 6))
                     response = client.request(method, url, params=params, **kw)
                 except httpx.TransportError:
                     if (
@@ -98,6 +160,10 @@ def request(url, params, ttl=1200, interval=0, **kw):
                             "photon.komoot.io",
                             "geocoding-api.open-meteo.com",
                             "nominatim.openstreetmap.org",
+                            "en.wikipedia.org",
+                            "en.wikivoyage.org",
+                            "www.wikidata.org",
+                            "commons.wikimedia.org",
                         )
                     ):
                         raise
@@ -112,9 +178,15 @@ def request(url, params, ttl=1200, interval=0, **kw):
                             "photon.komoot.io",
                             "geocoding-api.open-meteo.com",
                             "nominatim.openstreetmap.org",
+                            "en.wikipedia.org",
+                            "en.wikivoyage.org",
+                            "www.wikidata.org",
+                            "commons.wikimedia.org",
                         )
                     ):
                         break
+                if remaining(120) < max(0.5, interval) + 0.5:
+                    return unavailable(host, {})
                 sleep(max(0.5, interval))
                 last_call[host] = monotonic()
             if response.status_code in (429, 502, 503, 504):
@@ -136,12 +208,18 @@ def request(url, params, ttl=1200, interval=0, **kw):
         except (ValueError, httpx.HTTPError):
             cooldowns[host] = monotonic() + 10
             return unavailable(host, stale)
+        if boundary and data:
+            boundaries[key] = (monotonic() + 300, data, timestamp())
+            if len(boundaries) > 128:
+                boundaries.popitem(last=False)
         if scoped is not None:
             scoped[key] = data
         events = retrievals.get()
         if events is not None:
             events[host] = timestamp()
         return data
+    finally:
+        lock.release()
 
 
 def driving(points):
@@ -245,6 +323,8 @@ def geocode(query):
         return None
     return {
         "feature_type": row.get("type"),
+        "admin_kind": row.get("addresstype") or row.get("type"),
+        "bounds": row.get("boundingbox"),
         "wikidata_id": (row.get("extratags") or {}).get("wikidata"),
         "name": row.get("name") or query,
         "latitude": float(row["lat"]),
@@ -342,6 +422,13 @@ types = {
     "attraction": "attraction",
     "castle": "attraction",
     "fort": "attraction",
+    "ruins": "attraction",
+    "archaeological_site": "attraction",
+    "palace": "attraction",
+    "cave_entrance": "attraction",
+    "lighthouse": "attraction",
+    "memorial": "attraction",
+    "dam": "attraction",
     "monument": "attraction",
     "park": "experience",
     "garden": "experience",
@@ -381,6 +468,22 @@ def osm(kind, ref, name, value, lat, lon, tags):
         or not category
         or not ref
         or kind not in ("node", "way", "relation")
+    ):
+        return
+    if category in ("attraction", "viewpoint") and (
+        landmarks.EXCLUDED.search(name)
+        or tags.get("access") in ("private", "no")
+        or tags.get("disused") == "yes"
+        or tags.get("abandoned") == "yes"
+        or name.strip().casefold()
+        in {
+            "view point",
+            "viewpoint",
+            "tourist attraction",
+            "monument",
+            "memorial",
+            "attraction",
+        }
     ):
         return
     if category == "homestay" and re.search(
@@ -448,6 +551,8 @@ def osm(kind, ref, name, value, lat, lon, tags):
         "description": tags.get("description:en") or tags.get("description"),
         "raw_metadata": {
             "placeType": value.replace("_", " "),
+            "wikidata": tags.get("wikidata"),
+            "heritage": tags.get("heritage") not in (None, "no", "0"),
             "region": tags.get("state") or tags.get("addr:state"),
             "stayType": (
                 "Homestay"
@@ -472,6 +577,7 @@ VENUE_GROUPS = {
 
 
 RADIUS_KM = 12
+REGIONAL_KM = 18
 TOPIC_TYPES = {"beach": "beach", "waterfall": "waterfall", "temple": "place_of_worship"}
 PHOTON_GROUPS = {
     "stays": [
@@ -497,6 +603,13 @@ PHOTON_GROUPS = {
         "tourism:viewpoint",
         "tourism:museum",
         "historic:fort",
+        "historic:castle",
+        "historic:monument",
+        "historic:ruins",
+        "historic:archaeological_site",
+        "man_made:lighthouse",
+        "natural:cave_entrance",
+        "waterway:dam",
         "leisure:park",
         "leisure:garden",
         "tourism:theme_park",
@@ -506,10 +619,19 @@ PHOTON_GROUPS = {
 }
 
 
-def photon(lat, lon, city, category):
+def photon(lat, lon, city, category, radius=5):
     # A text search for "hotel <landmark>" matches roads and distant towns.
     # Reverse search by OSM tag keeps venues inside the selected area.
     group_tags = PHOTON_GROUPS.copy()
+    if category == "sights":
+        group_tags = {
+            "sights": [
+                tag
+                for tag in group_tags["experiences"]
+                if types.get(tag.split(":")[1]) in ("attraction", "viewpoint")
+                and tag != "amenity:place_of_worship"
+            ]
+        }
     if category == "all":
         # Cafes can disappear entirely behind a dense cluster of restaurants.
         group_tags["food"] = [t for t in group_tags["food"] if t != "amenity:cafe"]
@@ -544,7 +666,7 @@ def photon(lat, lon, city, category):
             {
                 "lat": lat,
                 "lon": lon,
-                "radius": RADIUS_KM,
+                "radius": radius if group == "experiences" else RADIUS_KM,
                 "osm_tag": tags,
                 "lang": "en",
                 "limit": 40,
@@ -566,14 +688,15 @@ def photon(lat, lon, city, category):
             )
 
 
-def overpass(lat, lon, city, category):
+def overpass(lat, lon, city, category, radius_km=None):
     groups = {
         "tourism": "hotel|motel|resort|guest_house|hostel|chalet|attraction|museum|gallery|viewpoint|zoo|aquarium|theme_park",
         "amenity": "restaurant|cafe|fast_food|food_court|place_of_worship",
-        "waterway": "waterfall",
+        "waterway": "waterfall|dam",
         "leisure": "park|garden|nature_reserve|water_park|resort",
-        "natural": "waterfall|beach|peak",
-        "historic": "monument|castle|fort",
+        "natural": "waterfall|beach|peak|cave_entrance",
+        "historic": "monument|castle|fort|ruins|archaeological_site|palace|memorial",
+        "man_made": "lighthouse",
     }
     wanted = VENUE_GROUPS.get(category, (category,))
 
@@ -610,7 +733,7 @@ def overpass(lat, lon, city, category):
         ]
     )
     data = {}
-    for radius in (5000, RADIUS_KM * 1000):
+    for radius in [radius_km * 1000] if radius_km else (5000, RADIUS_KM * 1000):
         for endpoint in endpoints:
             response = request(
                 endpoint,
@@ -645,22 +768,34 @@ def overpass(lat, lon, city, category):
         )
 
 
-def wikipedia(lat, lon, city, category):
-    if (
-        category not in ("all", "experiences", "attraction")
-        and category not in TOPIC_TYPES
-    ):
+def wikipedia(lat, lon, city, category, radius=5, popular=False):
+    if category not in ("all", "experiences", "attraction", "viewpoint", *TOPIC_TYPES):
         return
+    # The nearest 50 articles in a dense city often cover only a few blocks.
+    # A second index ordered by incoming links covers the whole search area.
+    query = (
+        {
+            "generator": "search",
+            "gsrsearch": f"nearcoord:{radius}km,{lat},{lon}",
+            "gsrsort": "incoming_links_desc",
+            "gsrlimit": 50,
+        }
+        if popular
+        else {
+            "generator": "geosearch",
+            "ggscoord": f"{lat}|{lon}",
+            "ggsradius": min(radius * 1000, 10000),
+            "ggslimit": 50,
+        }
+    )
     data = request(
         "https://en.wikipedia.org/w/api.php",
         {
             "action": "query",
             "format": "json",
-            "generator": "geosearch",
-            "ggscoord": f"{lat}|{lon}",
-            "ggsradius": 10000,
-            "ggslimit": 50,
-            "prop": "coordinates|extracts|pageimages",
+            **query,
+            "prop": "coordinates|description|pageprops|pageviews|extracts|pageimages",
+            "ppprop": "wikibase_item|disambiguation",
             "exintro": 1,
             "exsentences": 2,
             "explaintext": 1,
@@ -671,34 +806,34 @@ def wikipedia(lat, lon, city, category):
             "pilicense": "free",
         },
     )
-    for p in data.get("query", {}).get("pages", {}).values():
-        coord = next(iter(p.get("coordinates", [])), None)
-        if not coord or distance(lat, lon, coord["lat"], coord["lon"]) > 10:
+    for page in data.get("query", {}).get("pages", {}).values():
+        coord = next(iter(page.get("coordinates") or []), None)
+        kind = landmarks.subject(page)
+        if not kind or not coord or page.get("pageid") is None:
             continue
-        # A landmark in the address alone does not make the subject a visitor attraction.
-        subject = p["title"].split(",")[0]
-        if re.search(
-            r"\b(school|college|university|station|hospital|district|airport|railway|road|junction|municipality|constituency)\b",
-            subject,
-            re.IGNORECASE,
-        ):
+        if distance(lat, lon, coord["lat"], coord["lon"]) > radius:
             continue
-        if not re.search(
-            r"\b(lighthouse|sanctuary|botanical garden|museum|gallery|castle|temple|shrine|palace|cathedral|monument|fort|gardens?|zoo|aquarium|memorial|basilica|mosque|abbey|pagoda|waterfalls?|beach|falls|park)\b",
-            subject,
-            re.IGNORECASE,
-        ):
-            continue
+        meta = {
+            "placeType": kind,
+            "wikidata": (page.get("pageprops") or {}).get("wikibase_item"),
+            "views": sum(v or 0 for v in (page.get("pageviews") or {}).values()),
+        }
+        if popular:
+            meta["linkRank"] = page.get("index")
         yield {
-            "commons_file": p.get("pageimage"),
-            "description": p.get("extract", "")[:700],
-            "name": p["title"],
-            "category": "attraction",
+            "commons_file": page.get("pageimage"),
+            "description": (page.get("extract") or page.get("description") or "")[:700],
+            "name": page["title"],
+            "category": "viewpoint"
+            if kind in ("viewpoint", "lookout", "observation deck")
+            else "attraction",
             "latitude": coord["lat"],
             "longitude": coord["lon"],
             "primary_provider": "wikipedia",
-            "external_id": "wikipedia:" + str(p["pageid"]),
-            "source_url": "https://en.wikipedia.org/?curid=" + str(p["pageid"]),
+            "external_id": "wikipedia:" + str(page["pageid"]),
+            "source_url": "https://en.wikipedia.org/?curid=" + str(page["pageid"]),
+            "raw_metadata": meta,
+            "linked_entity": meta["wikidata"] if not page.get("pageimage") else None,
         }
 
 
@@ -769,9 +904,11 @@ def venue_details(rows):
             r["external_id"].split("/")[1]: r
             for r in rows
             if r["external_id"].startswith("osm:" + kind + "/")
-            and r["category"]
-            in (*VENUE_GROUPS["stays"], *VENUE_GROUPS["food"], "experience")
-            and not (r.get("phone") or r.get("website") or r.get("opening_hours"))
+            and (
+                not r.get("linked_entity") and not r.get("commons_file")
+                if r["category"] in ("attraction", "viewpoint")
+                else not (r.get("phone") or r.get("website") or r.get("opening_hours"))
+            )
         }
         if not venues:
             continue
@@ -790,7 +927,15 @@ def venue_details(rows):
             value = next(
                 (
                     tags.get(k)
-                    for k in ("tourism", "amenity", "leisure")
+                    for k in (
+                        "tourism",
+                        "amenity",
+                        "leisure",
+                        "historic",
+                        "natural",
+                        "waterway",
+                        "man_made",
+                    )
                     if tags.get(k) in types
                 ),
                 None,
@@ -804,6 +949,8 @@ def venue_details(rows):
                 row["longitude"],
                 tags,
             )
+            if not details and value and row["category"] in ("attraction", "viewpoint"):
+                row["unavailable"] = True
             if details and details["category"] == row["category"]:
                 row.update(
                     {k: v for k, v in details.items() if v and k != "raw_metadata"}
@@ -824,45 +971,142 @@ def balanced_candidates(rows):
     return sorted(rows, key=position)
 
 
+def major_count(rows, category):
+    identities = set()
+    names = set()
+    for row in rows:
+        if row["category"] not in ("attraction", "viewpoint"):
+            continue
+        if category in ("attraction", "viewpoint") and row["category"] != category:
+            continue
+        meta = row.get("raw_metadata") or {}
+        label = row["name"] + " " + meta.get("placeType", "")
+        if category in landmarks.TOPICS and not re.search(
+            landmarks.TOPICS[category],
+            label,
+            re.IGNORECASE,
+        ):
+            continue
+        name = landmarks.identity(row["name"])
+        identity = meta.get("wikidata") or name
+        if name in names or identity in identities or landmarks.score(row, 0) < 15:
+            continue
+        identities.add(identity)
+        names.add(name)
+    return len(identities)
+
+
 def collect(args):
-    def fetch(fn):
+    lat, lon, city, category = args
+    requested = category
+    if category in landmarks.TOPICS and category not in TOPIC_TYPES:
+        category = "experiences"
+        args = (lat, lon, city, category)
+    sights = category in ("all", "experiences", "attraction", "viewpoint", *TOPIC_TYPES)
+
+    def fetch(fn, *params):
         try:
-            return list(fn(*args))
+            return list(fn(*params))
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             return unavailable(fn.__name__, [])
 
     results = []
-    tasks = [
-        pool.submit(copy_context().run, fetch, fn)
-        for fn in (photon, overpass, wikipedia, google_places)
-    ]
     seen = {}
-    for task in tasks:
-        batch = task.result()
-        for p in batch:
-            if (
-                p
-                and isinstance(p.get("latitude"), (float, int))
-                and -90 <= p["latitude"] <= 90
-                and isinstance(p.get("longitude"), (float, int))
-                and -180 <= p["longitude"] <= 180
-                and distance(*args[:2], p["latitude"], p["longitude"]) <= RADIUS_KM
-            ):
-                key = p["external_id"]
+
+    def gather(jobs, radius):
+        for batch in batches([(fetch, (fn, *params)) for fn, params in jobs], 10):
+            for row in batch:
+                if not row or not all(
+                    isinstance(row.get(key), (float, int)) and abs(row[key]) <= bound
+                    for key, bound in (("latitude", 90), ("longitude", 180))
+                ):
+                    continue
+                km = distance(lat, lon, row["latitude"], row["longitude"])
+                if km > (
+                    radius
+                    if row["category"] in ("attraction", "viewpoint")
+                    else RADIUS_KM
+                ):
+                    continue
+                if km > RADIUS_KM and not (
+                    row["primary_provider"] == "wikipedia"
+                    and row.get("commons_file")
+                    and re.search(
+                        r"\b(national park|wildlife sanctuary|nature reserve|waterfalls?|falls|beach|peak|mountain|caves?)\b",
+                        row["name"] + " " + row["raw_metadata"]["placeType"],
+                        re.IGNORECASE,
+                    )
+                ):
+                    continue
+                key = row["external_id"]
                 if key in seen:
-                    seen[key].update({k: v for k, v in p.items() if v})
+                    existing = seen[key]
+                    meta = {
+                        **(existing.get("raw_metadata") or {}),
+                        **{
+                            k: v
+                            for k, v in (row.get("raw_metadata") or {}).items()
+                            if v
+                        },
+                    }
+                    existing.update({k: v for k, v in row.items() if v})
+                    existing["raw_metadata"] = meta
                 else:
-                    seen[key] = p
-                    results.append(p)
-    results.sort(key=lambda row: distance(*args[:2], row["latitude"], row["longitude"]))
+                    seen[key] = row
+                    results.append(row)
+
+    jobs = [
+        (photon, args),
+        (overpass, (*args, 5) if sights else args),
+        (google_places, args),
+    ]
+    if sights:
+        jobs.append((wikipedia, (*args, 5, True)))
+    gather(jobs, 5 if sights else RADIUS_KM)
+    if sights and major_count(results, requested) < 6:
+        gather([(wikipedia, args)], 5)
+    if sights and major_count(results, requested) < 6:
+        wider = (lat, lon, city, "experiences" if category == "all" else category)
+        gather(
+            [
+                (photon, (*wider, RADIUS_KM)),
+                (overpass, (*wider, RADIUS_KM)),
+                (wikipedia, (*wider, RADIUS_KM, True)),
+            ],
+            RADIUS_KM,
+        )
+
+        if major_count(results, requested) < 6 and category not in (
+            "temple",
+            "viewpoint",
+        ):
+            gather([(wikipedia, (*wider, REGIONAL_KM, True))], REGIONAL_KM)
+
+    def priority(row):
+        km = distance(lat, lon, row["latitude"], row["longitude"])
+        if row["category"] in ("attraction", "viewpoint"):
+            return (0, -landmarks.score(row, km, city), km)
+        return (1, 0, km)
+
+    results.sort(key=priority)
     try:
         venue_details(balanced_candidates(results))
     except (KeyError, TypeError, AttributeError, IndexError, ValueError):
         unavailable("api.openstreetmap.org", [])
+    results = [r for r in results if not r.get("unavailable")]
     try:
         # Share the bounded title lookup across categories even when Wikipedia
         # already returned enough illustrated landmarks.
-        match_photos(balanced_candidates(results))
+        if (
+            not sights
+            or sum(
+                bool(r.get("commons_file"))
+                for r in results
+                if r["category"] in ("attraction", "viewpoint")
+            )
+            < 6
+        ):
+            match_photos(balanced_candidates(results))
         enrich(results)
         missing = [r for r in results if not r.get("image_url")]
         venues = [
@@ -870,12 +1114,26 @@ def collect(args):
             for r in missing
             if r["category"] in (*VENUE_GROUPS["stays"], *VENUE_GROUPS["food"])
         ]
-        if venues or len(missing) == len(results):
-            nearby_files(balanced_candidates(venues or missing), *args[:2])
+        unpictured = [
+            r for r in missing if r["category"] in ("attraction", "viewpoint")
+        ]
+        if (
+            unpictured
+            and sum(
+                bool(r.get("image_url"))
+                for r in results
+                if r["category"] in ("attraction", "viewpoint")
+            )
+            < 6
+        ):
+            nearby_files(unpictured, lat, lon)
+        if venues:
+            nearby_files(balanced_candidates(venues), lat, lon)
+        if venues or unpictured:
             enrich([r for r in missing if r.get("commons_file")])
     except (KeyError, TypeError, AttributeError, IndexError, ValueError):
         pass
-    yield from results
+    yield from (r for r in results if not r.get("unavailable"))
 
 
 def nearby_files(rows, lat, lon):
@@ -1032,7 +1290,7 @@ def linked_photos(results):
         {
             "action": "wbgetentities",
             "format": "json",
-            "props": "labels|claims",
+            "props": "labels|aliases|claims|descriptions|sitelinks",
             "languages": "en",
             "ids": "|".join(list(links)[:40]),
         },
@@ -1050,7 +1308,9 @@ def linked_photos(results):
     for key, row in links.items():
         try:
             entry = data["entities"][key]
-            if normalized(entry["labels"]["en"]["value"]) != normalized(row["name"]):
+            aliases = entry.get("aliases", {}).get("en", [])
+            names = [entry["labels"]["en"]["value"], *(v["value"] for v in aliases)]
+            if not any(normalized(name) == normalized(row["name"]) for name in names):
                 continue
             if not any(
                 distance(
@@ -1063,6 +1323,19 @@ def linked_photos(results):
                 for point in values(entry, "P625")
             ):
                 continue
+            if any(values(entry, "P576")):
+                row["unavailable"] = True
+                continue
+            row.setdefault("raw_metadata", {})["languageEditions"] = sum(
+                site.endswith("wiki")
+                and site not in ("commonswiki", "specieswiki", "wikidatawiki")
+                for site in entry.get("sitelinks", {})
+            )
+            summary = entry.get("descriptions", {}).get("en", {}).get("value")
+            if summary and not row.get("description"):
+                row["description"] = summary[:700]
+            if any(values(entry, "P1435")):
+                row.setdefault("raw_metadata", {})["heritage"] = True
             for name in values(entry, "P18"):
                 if isinstance(name, str) and re.search(
                     r"\.jpe?g$", name, re.IGNORECASE
@@ -1115,7 +1388,7 @@ def enrich(results):
                 re.IGNORECASE,
             )
         ):
-            files["File:" + title.removeprefix("File:").replace("_", " ")] = r
+            files.setdefault("File:" + title.removeprefix("File:").replace("_", " "), r)
     if not files:
         return
     data = request(
@@ -1304,6 +1577,7 @@ def refresh_place(ref, lat, lon):
                     "waterway",
                     "leisure",
                     "historic",
+                    "man_made",
                 )
                 if tags.get(k) in types
             ),
@@ -1339,7 +1613,7 @@ def refresh_place(ref, lat, lon):
     else:
         return None
     enrich([item])
-    return item
+    return None if item.get("unavailable") else item
 
 
 def local_food(area):

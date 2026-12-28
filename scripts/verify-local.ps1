@@ -1,6 +1,6 @@
 # Windows-only test runner. Use the original cluster for disposable databases.
 [CmdletBinding()]
-param([switch]$ApiOnly, [switch]$LiveNearby)
+param([switch]$ApiOnly, [switch]$LiveNearby, [switch]$LiveLandmarks, [switch]$LiveRegions)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $profilePath = Join-Path $root 'postgres-original.local'
@@ -21,6 +21,14 @@ try {
     $start.Arguments = '-m backend.verify'
     if ($ApiOnly) { $start.Arguments += ' --api-only' }
     if ($LiveNearby) { $start.Arguments = '-m tests.live_discovery --nearby' }
+    if ($LiveLandmarks) {
+        $start.Arguments = '-m tests.live_discovery --landmarks Agra Paris Munnar Kyoto'
+        $start.EnvironmentVariables['PYTHONIOENCODING'] = 'utf-8'
+    }
+    if ($LiveRegions) {
+        $start.Arguments = '-m tests.live_discovery --regions Rajasthan Kerala Goa Japan "Ernakulam district" Paris Kumbalangi'
+        $start.EnvironmentVariables['PYTHONIOENCODING'] = 'utf-8'
+    }
     $start.EnvironmentVariables['SQL_HOST'] = '127.0.0.1'
     $start.EnvironmentVariables['SQL_PORT'] = '55439'
     $start.EnvironmentVariables['SQL_DB_NAME'] = 'postgres'

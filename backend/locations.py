@@ -817,6 +817,8 @@ def persist_location(db, geo):
     identity = geo.pop("wikidata_id", None)
     image = geo.pop("commons_file", None)
     feature_type = geo.pop("feature_type", None)
+    kind = geo.pop("admin_kind", None) or geo.get("kind") or feature_type
+    bounds = geo.pop("bounds", None)
     geo.pop("kind", None)
     geo.pop("major", None)
     geo.setdefault("summary", label(geo))
@@ -825,6 +827,9 @@ def persist_location(db, geo):
     geo["id"] = db.scalar(
         select(cities.c.id).where(cities.c.external_id == geo["external_id"])
     )
+    geo["admin_kind"] = kind
+    if bounds:
+        geo["bounds"] = bounds
     if identity:
         geo["wikidata_id"] = identity
     if image:
