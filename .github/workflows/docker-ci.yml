@@ -1,0 +1,80 @@
+name: VOYANTA AI Docker CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Docker installation
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Create test environment
+        run: |
+          cat > .env.docker <<EOF
+          SQL_HOST=db
+          SQL_PORT=5432
+          SQL_USER=voyanta_app
+          SQL_PASSWORD=$(openssl rand -hex 32)
+          SQL_DB_NAME=voyanta
+          SQL_SSLMODE=disable
+          JWT_SECRET=$(openssl rand -hex 32)
+          APP_ENV=development
+          APP_URL=http://localhost:3000
+          OFFLINE=true
+          EOF
+
+      - name: Validate Docker Compose
+        run: docker compose --env-file .env.docker config --quiet
+
+      - name: Build backend image
+        run: docker compose --env-file .env.docker build backend
+
+      - name: Build frontend image
+        run: docker compose --env-file .env.docker build frontend
+
+      - name: Start containers
+        run: docker compose --env-file .env.docker up -d
+
+      - name: Test backend
+        run: |
+          curl --fail --retry 30 --retry-delay 5 \
+            --retry-all-errors http://localhost:8000/openapi.json
+
+      - name: Test frontend
+        run: |
+          curl --fail --retry 10 --retry-delay 5 \
+            --retry-all-errors http://localhost:3000/
+
+      - name: Verify database and migrations
+        run: |
+          docker compose --env-file .env.docker exec -T backend python manage.py check-db
+
+      - name: Display container status
+        if: always()
+        run: docker compose --env-file .env.docker ps
+
+      - name: Display logs on failure
+        if: failure()
+        run: docker compose --env-file .env.docker logs --tail=100
+
+      - name: Clean up containers
+        if: always()
+        run: |
+          docker compose --env-file .env.docker down -v
+          rm -f .env.docker
